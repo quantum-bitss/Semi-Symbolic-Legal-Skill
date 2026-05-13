@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "label",
+    "reasoning",
+    "followed_articles",
+    "violated_articles",
+    "ci_elements"
+  ],
+  "properties": {
+    "label": {
+      "type": "string",
+      "enum": ["permit", "prohibit", "not_related"]
+    },
+    "reasoning": {
+      "type": "string"
+    },
+    "followed_articles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "violated_articles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ci_elements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sender",
+        "recipient",
+        "subject",
+        "information_type",
+        "consent_form",
+        "purpose"
+      ],
+      "properties": {
+        "sender": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recipient": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "subject": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "information_type": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "consent_form": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
