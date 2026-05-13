@@ -45,66 +45,6 @@ The core rule engine itself only uses the Python standard library. The
 `datasets` dependency is needed when loading the Hugging Face PrivaCI-Bench
 dataset, and `matplotlib` is only needed for optional analysis scripts.
 
-## Quick Smoke Test
-
-Run the harness with the deterministic mock adapter:
-
-```bash
-python3 bench_runner.py \
-  --dataset data/sample_cases.jsonl \
-  --domain GDPR \
-  --adapter mock \
-  --skill-file skills/gdpr_compliance_skill.md \
-  --limit 2 \
-  --output runs/mock_local.jsonl
-```
-
-Score the output:
-
-```bash
-python3 score.py \
-  --input runs/mock_local.jsonl \
-  --summary-output runs/mock_local.summary.json
-```
-
-## Running an Agent-Only Baseline
-
-The harness can call any command-line agent through the `shell` adapter. The
-agent command receives the full rendered prompt on stdin and should print a JSON
-prediction on stdout.
-
-Example with the OpenAI Responses API wrapper:
-
-```bash
-export OPENAI_API_KEY='your-api-key'
-export OPENAI_MODEL='gpt-5.4-mini'
-
-python3 bench_runner.py \
-  --dataset data/sample_cases.jsonl \
-  --domain GDPR \
-  --adapter shell \
-  --agent-command 'python3 wrappers/openai_api_wrapper.py' \
-  --skill-file skills/gdpr_compliance_skill.md \
-  --limit 2 \
-  --output runs/openai_agent_only.jsonl
-```
-
-Example with Codex CLI:
-
-```bash
-python3 bench_runner.py \
-  --dataset data/sample_cases.jsonl \
-  --domain GDPR \
-  --adapter shell \
-  --agent-command 'python3 wrappers/codex_wrapper.py' \
-  --skill-file skills/gdpr_compliance_skill.md \
-  --limit 2 \
-  --output runs/codex_agent_only.jsonl
-```
-
-`wrappers/codex_wrapper.py` defaults to a built-in `codex exec` command. Set
-`CODEX_CMD` if you need to override that command.
-
 ## Running the GDPR Skill Pipeline
 
 The main skill pipeline is implemented by `wrappers/gdpr_rule_api_wrapper.py`
@@ -196,23 +136,6 @@ prediction = aggregate_decision(facts, rule_hits)
 In a production agent, the fact extractor can be any model that reliably returns
 the schema in `wrappers/gdpr_facts_schema.json`. The deterministic rule engine
 then provides stable article grounding over the extracted facts.
-
-## Retrieval Baseline
-
-To compare against a lightweight RAG baseline, pass a retrieval database:
-
-```bash
-python3 bench_runner.py \
-  --dataset data/sample_cases.jsonl \
-  --domain GDPR \
-  --adapter shell \
-  --agent-command 'python3 wrappers/openai_api_wrapper.py' \
-  --skill-file skills/gdpr_compliance_skill.md \
-  --retrieval-db knowledge/gdpr_reference_db.jsonl \
-  --retrieval-top-k 3 \
-  --limit 2 \
-  --output runs/openai_rag_only.jsonl
-```
 
 ## Output Format
 
